@@ -1,0 +1,22 @@
+# Blueprint для Render: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: raspisanie-solver
+    runtime: docker
+    rootDir: solver
+    dockerfilePath: ./Dockerfile
+    region: frankfurt
+    # Для расчёта нужен платный тариф: на бесплатном сервис «засыпает» и мало CPU.
+    # Для больших данных выбирайте тариф с 2–4 ядрами и 2+ ГБ памяти.
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SUPABASE_URL
+        value: https://arnjinwfoytcgcnrdhtt.supabase.co
+      - key: SUPABASE_SERVICE_KEY
+        sync: false   # введите в панели Render (Settings → Environment); НЕ храните в git
+      - key: POLL_SECONDS
+        value: "3"
+      - key: MAX_ROOM_CANDIDATES
+        value: "12"
